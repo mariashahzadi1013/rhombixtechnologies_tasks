@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Maria Shahzadi — Frontend & Generative AI Developer based in Lahore, Pakistan. Portfolio of live web and AI applications: Kisan Sahulat, Punjab AI Complaint Management System, AuraVivant and Sehat Sach." />
+<link rel="icon" href="data:," />
+<title>Maria Shahzadi — Frontend & Generative AI Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#090D16;
+    --bg-2:#0C111D;
+    --card:#111827;
+    --card-2:#0F1626;
+    --border:rgba(255,255,255,0.08);
+    --border-strong:rgba(255,255,255,0.14);
+    --text:#F9FAFB;
+    --muted:#9CA3AF;
+    --muted-2:#6B7280;
+    --indigo:#6366F1;
+    --indigo-soft:#818CF8;
+    --cyan:#22D3EE;
+    --cyan-soft:#67E8F9;
+    --grad:linear-gradient(120deg,#6366F1,#22D3EE);
+    --radius:20px;
+    --nav-h:68px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Inter",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-0.02em}
+  p{margin:0}
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{min-height:2rem}
+  ::selection{background:rgba(99,102,241,.45);color:#fff}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;height:var(--nav-h);
+    background:rgba(9,13,22,.72);
+    backdrop-filter:blur(16px) saturate(1.4);
+    -webkit-backdrop-filter:blur(16px) saturate(1.4);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{max-width:1180px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;gap:28px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+  .brand-mark{
+    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
+    background:var(--grad);font-family:"Plus Jakarta Sans";font-weight:800;font-size:17px;color:#fff;
+    box-shadow:0 6px 20px rgba(99,102,241,.35);
+  }
+  .brand-text{font-family:"Plus Jakarta Sans";font-weight:700;font-size:16.5px;letter-spacing:-0.01em;line-height:1.1}
+  .brand-text small{display:block;font-family:"JetBrains Mono";font-weight:500;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+  nav.links{display:flex;gap:4px;margin-left:auto}
+  nav.links a{
+    text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);
+    padding:9px 13px;border-radius:9px;transition:color .2s,background .2s;min-height:36px;display:inline-flex;align-items:center;
+  }
+  nav.links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+  nav.links a.active{color:var(--text);background:rgba(99,102,241,.16)}
+  .nav-cta{
+    margin-left:8px;text-decoration:none;font-size:13.5px;font-weight:600;color:#fff;
+    background:var(--grad);padding:9px 16px;border-radius:10px;min-height:38px;display:inline-flex;align-items:center;white-space:nowrap;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(99,102,241,.4)}
+  .burger{
+    display:none;margin-left:auto;background:rgba(255,255,255,.05);border:1px solid var(--border);
+    border-radius:10px;width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;color:var(--text);
+  }
+  .mobile-menu{
+    display:none;position:fixed;top:var(--nav-h);left:0;right:0;z-index:59;
+    background:rgba(10,14,24,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);
+    padding:10px 24px 18px;
+  }
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:500;font-size:16px;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.05)}
+  .mobile-menu a:last-child{border-bottom:none;color:var(--cyan-soft)}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:calc(var(--nav-h) + 84px) 0 96px;overflow:hidden}
+  .hero-glow{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(560px 380px at 22% 18%, rgba(99,102,241,.28), transparent 65%),
+      radial-gradient(480px 340px at 82% 8%, rgba(34,211,238,.14), transparent 65%),
+      radial-gradient(700px 500px at 55% 110%, rgba(99,102,241,.10), transparent 70%);
+  }
+  .hero-grid-bg{
+    position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(720px 460px at 40% 30%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(720px 460px at 40% 30%,#000 30%,transparent 75%);
+  }
+  .hero .wrap{position:relative}
+  .status-pill{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.08);
+    color:#A7F3D0;font-size:13px;font-weight:500;
+    padding:8px 15px;border-radius:999px;
+  }
+  .status-dot{width:8px;height:8px;border-radius:50%;background:#34D399;flex-shrink:0;position:relative}
+  .status-dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(52,211,153,.55);animation:pulse 2.2s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.55);opacity:1}80%,100%{transform:scale(1.15);opacity:0}}
+  .hero h1{font-size:clamp(46px,7.2vw,84px);font-weight:800;margin-top:26px}
+  .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-role{
+    margin-top:14px;font-family:"JetBrains Mono";font-size:clamp(14px,2vw,18px);font-weight:500;
+    color:var(--cyan-soft);letter-spacing:.02em;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .hero-role::before{content:"";width:34px;height:1px;background:var(--grad)}
+  .hero-sub{margin-top:22px;font-size:clamp(18px,2.4vw,22px);line-height:1.55;color:#E5E7EB;max-width:720px;font-weight:500}
+  .hero-intro{margin-top:16px;color:var(--muted);max-width:680px;font-size:16px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:15px;
+    padding:13px 24px;border-radius:12px;min-height:50px;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s;
+  }
+  .btn-solid{background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(99,102,241,.35)}
+  .btn-solid:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(99,102,241,.45)}
+  .btn-ghost{border:1px solid var(--border-strong);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.05)}
+  .icon-links{display:flex;gap:10px;margin-left:4px}
+  .icon-link{
+    width:50px;height:50px;border-radius:12px;display:grid;place-items:center;
+    border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--muted);
+    transition:color .2s,border-color .2s,transform .2s;text-decoration:none;
+  }
+  .icon-link:hover{color:var(--text);border-color:rgba(99,102,241,.55);transform:translateY(-2px)}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:56px;border:1px solid var(--border);border-radius:var(--radius);background:rgba(17,24,39,.55);backdrop-filter:blur(8px);overflow:hidden;max-width:860px}
+  .stat{flex:1 1 160px;padding:20px 24px;border-right:1px solid var(--border)}
+  .stat:last-child{border-right:none}
+  .stat b{display:block;font-family:"Plus Jakarta Sans";font-size:24px;font-weight:800;letter-spacing:-0.02em}
+  .stat b em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:88px 0;scroll-margin-top:calc(var(--nav-h) + 12px)}
+  section.alt{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .sec-head{max-width:680px;margin-bottom:44px}
+  .sec-tag{font-family:"JetBrains Mono";font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan-soft)}
+  .sec-head h2{font-size:clamp(30px,4.4vw,42px);font-weight:800;margin-top:12px}
+  .sec-head p{margin-top:12px;color:var(--muted);font-size:16.5px}
+
+  /* Content is fully visible by default; the observer only plays a gentle
+     settle animation as sections enter view, so nothing can ever be left
+     hidden (including in full-page captures). */
+  .reveal.in{animation:settle .65s ease both}
+  @keyframes settle{from{opacity:.2;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    .reveal.in{animation:none}
+    html{scroll-behavior:auto}
+    .status-dot::after{animation:none}
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative;max-width:820px}
+  .timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--indigo),var(--cyan),transparent)}
+  .tl-item{position:relative;padding:0 0 40px 48px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-dot{position:absolute;left:4px;top:7px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--indigo-soft);box-shadow:0 0 0 5px rgba(99,102,241,.12)}
+  .tl-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 28px}
+  .tl-card h3{font-size:20px;font-weight:700}
+  .tl-org{margin-top:5px;font-size:14.5px;font-weight:600;color:var(--cyan-soft)}
+  .tl-card p{margin-top:12px;color:var(--muted);font-size:15.5px}
+  .tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+  .chip{
+    font-family:"JetBrains Mono";font-size:11.5px;font-weight:500;color:#C7D2FE;
+    border:1px solid rgba(99,102,241,.35);background:rgba(99,102,241,.09);
+    padding:5px 10px;border-radius:999px;
+  }
+  .chip.cyan{color:#A5F3FC;border-color:rgba(34,211,238,.32);background:rgba(34,211,238,.07)}
+
+  /* ---------- PROJECTS BENTO ---------- */
+  .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+  .proj{
+    position:relative;border-radius:22px;padding:30px;overflow:hidden;
+    background:var(--card);border:1px solid var(--border);
+    transition:transform .25s ease;
+  }
+  .proj::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+    background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%), rgba(129,140,248,.85), rgba(34,211,238,.5) 45%, transparent 70%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    opacity:0;transition:opacity .3s;
+  }
+  .proj:hover::before{opacity:1}
+  .proj:hover{transform:translateY(-3px)}
+  .proj .glowfill{
+    position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(99,102,241,.13), transparent 65%);
+  }
+  .proj:hover .glowfill{opacity:1}
+  .proj-wide{grid-column:span 7}
+  .proj-narrow{grid-column:span 5}
+  .proj-half{grid-column:span 6}
+  .proj-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;position:relative}
+  .proj-icon{
+    width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;color:#fff;
+  }
+  .pi-1{background:linear-gradient(135deg,#059669,#22D3EE)}
+  .pi-2{background:linear-gradient(135deg,#6366F1,#A855F7)}
+  .pi-3{background:linear-gradient(135deg,#EC4899,#F59E0B)}
+  .pi-4{background:linear-gradient(135deg,#0EA5E9,#34D399)}
+  .live-badge{
+    display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono";font-size:11px;font-weight:600;
+    letter-spacing:.1em;text-transform:uppercase;color:#A7F3D0;
+    border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.08);padding:6px 11px;border-radius:999px;white-space:nowrap;
+  }
+  .live-badge i{width:6px;height:6px;border-radius:50%;background:#34D399;display:block}
+  .tag-badge{
+    display:inline-flex;font-family:"JetBrains Mono";font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--border);padding:6px 11px;border-radius:999px;white-space:nowrap;
+  }
+  .proj h3{font-size:23px;font-weight:800;margin-top:20px;position:relative}
+  .proj h3 span{display:block;font-size:15px;font-weight:600;color:var(--muted);margin-top:4px;letter-spacing:0}
+  .proj-desc{margin-top:12px;color:var(--muted);font-size:15.5px;position:relative}
+  .proj-feats{margin:16px 0 0;padding:0;list-style:none;position:relative}
+  .proj-feats li{display:flex;gap:10px;color:#D1D5DB;font-size:14.5px;padding:5px 0;align-items:flex-start}
+  .proj-feats li svg{flex-shrink:0;margin-top:4px;color:var(--cyan)}
+  .proj-meta{margin-top:20px;padding-top:18px;border-top:1px solid var(--border);position:relative}
+  .proj-role{font-size:13px;font-weight:600;color:#E5E7EB}
+  .proj-role span{color:var(--muted);font-weight:500}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .proj-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative}
+  .btn-sm{padding:10px 18px;min-height:42px;font-size:13.5px;border-radius:10px}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+  .sk-7{grid-column:span 7}.sk-5{grid-column:span 5}.sk-6{grid-column:span 6}
+  .skill-card h3{font-size:17px;font-weight:700;display:flex;align-items:center;gap:11px}
+  .skill-ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(99,102,241,.14);color:var(--indigo-soft);flex-shrink:0}
+  .skill-ic.cyan{background:rgba(34,211,238,.12);color:var(--cyan-soft)}
+  .skill-card p{margin-top:10px;color:var(--muted);font-size:14.5px}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .soft-list{margin:14px 0 0;padding:0;list-style:none}
+  .soft-list li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;color:#D1D5DB;font-size:15px}
+  .soft-list li svg{flex-shrink:0;margin-top:5px;color:var(--indigo-soft)}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .edu-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+  .edu-card h3{font-size:18px;font-weight:700;display:flex;align-items:center;gap:11px;margin-bottom:18px}
+  .degree{border:1px solid rgba(99,102,241,.3);background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(34,211,238,.05));border-radius:16px;padding:22px}
+  .degree b{font-family:"Plus Jakarta Sans";font-size:19px;font-weight:800;display:block}
+  .degree span{display:block;margin-top:6px;color:var(--muted);font-size:14.5px}
+  .degree .grad-year{margin-top:14px;display:inline-block}
+  .cert-list{margin:0;padding:0;list-style:none}
+  .cert-list li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+  .cert-list li:last-child{border-bottom:none;padding-bottom:2px}
+  .cert-list li:first-child{padding-top:2px}
+  .cert-ic{width:40px;height:40px;border-radius:11px;background:rgba(34,211,238,.1);color:var(--cyan-soft);display:grid;place-items:center;flex-shrink:0}
+  .cert-list b{display:block;font-size:15.5px;font-weight:600}
+  .cert-list span{font-size:13.5px;color:var(--muted)}
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .ach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .ach{
+    display:flex;gap:18px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;
+    transition:border-color .25s, transform .25s;
+  }
+  .ach:hover{border-color:rgba(99,102,241,.45);transform:translateY(-2px)}
+  .ach-ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;flex-shrink:0;color:#fff}
+  .ai-1{background:linear-gradient(135deg,#F59E0B,#EC4899)}
+  .ai-2{background:linear-gradient(135deg,#6366F1,#22D3EE)}
+  .ai-3{background:linear-gradient(135deg,#8B5CF6,#6366F1)}
+  .ai-4{background:linear-gradient(135deg,#059669,#22D3EE)}
+  .ach h3{font-size:17.5px;font-weight:700}
+  .ach p{margin-top:5px;color:var(--muted);font-size:14.5px}
+
+  /* ---------- TESTIMONIAL ---------- */
+  .quote-card{
+    position:relative;max-width:880px;margin:0 auto;text-align:center;
+    background:var(--card);border:1px solid var(--border);border-radius:26px;padding:52px 48px;overflow:hidden;
+  }
+  .quote-card::before{content:"";position:absolute;inset:0;background:radial-gradient(480px 240px at 50% -10%,rgba(99,102,241,.18),transparent 70%);pointer-events:none}
+  .quote-mark{width:52px;height:52px;margin:0 auto;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;position:relative}
+  .quote-card blockquote{margin:26px 0 0;font-family:"Plus Jakarta Sans";font-size:clamp(19px,2.6vw,24px);font-weight:600;line-height:1.55;position:relative}
+  .quote-card blockquote .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .quote-note{margin-top:20px;color:var(--muted);font-size:14.5px;position:relative}
+  .quote-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px;position:relative}
+
+  /* ---------- BLOG ---------- */
+  .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .post{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;
+    display:flex;flex-direction:column;text-decoration:none;transition:transform .25s,border-color .25s;
+  }
+  .post:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.45)}
+  .post-num{font-family:"JetBrains Mono";font-size:12px;color:var(--muted-2);letter-spacing:.12em}
+  .post h3{font-size:18.5px;font-weight:700;margin-top:14px;line-height:1.4}
+  .post p{margin-top:10px;color:var(--muted);font-size:14.5px;flex:1}
+  .post-link{margin-top:20px;font-size:14px;font-weight:600;color:var(--cyan-soft);display:inline-flex;align-items:center;gap:7px}
+  .post:hover .post-link{gap:11px}
+  .post-link{transition:gap .2s}
+  .blog-cta{margin-top:30px;text-align:center}
+  .blog-cta a{font-weight:600;font-size:16px;color:var(--text);text-decoration:none;border-bottom:2px solid var(--indigo);padding-bottom:3px;transition:color .2s,border-color .2s;display:inline-block;min-height:36px}
+  .blog-cta a:hover{color:var(--cyan-soft);border-color:var(--cyan)}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:start}
+  .contact-left h2{font-size:clamp(30px,4.4vw,42px);font-weight:800}
+  .contact-left>p{margin-top:14px;color:var(--muted);font-size:16.5px;max-width:440px}
+  .info-list{margin-top:30px;display:grid;gap:12px}
+  .info-row{
+    display:flex;align-items:center;gap:15px;background:var(--card);border:1px solid var(--border);
+    border-radius:14px;padding:15px 18px;text-decoration:none;transition:border-color .2s;min-height:56px;
+  }
+  a.info-row:hover{border-color:rgba(99,102,241,.5)}
+  .info-ic{width:42px;height:42px;border-radius:11px;background:rgba(99,102,241,.13);color:var(--indigo-soft);display:grid;place-items:center;flex-shrink:0}
+  .info-row b{display:block;font-size:15px;font-weight:600;line-height:1.3;word-break:break-all}
+  .info-row span{font-size:12.5px;color:var(--muted);font-family:"JetBrains Mono";letter-spacing:.06em;text-transform:uppercase}
+  form.contact-form{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:30px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:8px;color:#E5E7EB}
+  .field input,.field textarea{
+    width:100%;background:#0B1120;border:1px solid var(--border);border-radius:12px;color:var(--text);
+    font-family:"Inter";font-size:15px;padding:13px 15px;outline:none;transition:border-color .2s, box-shadow .2s;
+  }
+  .field textarea{resize:vertical;min-height:130px}
+  .field input:focus,.field textarea:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.22)}
+  .form-note{margin-top:14px;font-size:13px;color:var(--muted)}
+  .form-success{
+    display:none;margin-top:16px;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.08);
+    color:#A7F3D0;border-radius:12px;padding:13px 16px;font-size:14px;
+  }
+  .form-success.show{display:block}
+
+  footer{border-top:1px solid var(--border);padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .foot-inner p{color:var(--muted-2);font-size:13.5px}
+  .foot-links{display:flex;gap:6px}
+  .foot-links a{color:var(--muted);text-decoration:none;font-size:13.5px;padding:8px 10px;min-height:36px;display:inline-flex;align-items:center;border-radius:8px}
+  .foot-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1020px){
+    .proj-wide,.proj-narrow,.proj-half,.sk-7,.sk-5,.sk-6{grid-column:span 12}
+    .blog-grid{grid-template-columns:1fr}
+    .post{max-width:640px}
+  }
+  @media (max-width:860px){
+    nav.links,.nav-cta{display:none}
+    .burger{display:inline-flex}
+    .edu-grid,.ach-grid,.contact-grid{grid-template-columns:1fr}
+    .hero{padding-top:calc(var(--nav-h) + 56px);padding-bottom:72px}
+    section{padding:64px 0}
+    .stat{flex-basis:calc(50% - 1px);border-bottom:1px solid var(--border)}
+    .quote-card{padding:40px 26px}
+    form.contact-form{padding:24px}
+    .tl-card{padding:22px}
+    .proj{padding:24px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="Maria Shahzadi — home">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">Maria Shahzadi<small>Frontend · GenAI</small></span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#achievements" data-nav="achievements">Achievements</a>
+      <a href="#blog" data-nav="blog">Blog</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Hire Me</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#achievements">Achievements</a>
+  <a href="#blog">Blog</a>
+  <a href="#contact">Contact — Hire Me</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<div class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="wrap">
+    <span class="status-pill"><span class="status-dot"></span>Open to Remote Frontend &amp; AI Developer Roles</span>
+    <h1>Maria <span class="grad">Shahzadi</span></h1>
+    <p class="hero-role">Frontend &amp; Generative AI Developer</p>
+    <p class="hero-sub">Crafting sleek, responsive web interfaces and intelligent AI-powered applications that solve real-world problems.</p>
+    <p class="hero-intro">Passionate Frontend and Generative AI Developer pursuing a BS in Information Technology at Lahore College for Women University (LCWU). Focused on combining minimalist UI/UX engineering with practical Generative AI and full-stack capabilities. Seeking remote opportunities to build scalable web products, AI integrations, and user-centric digital experiences.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#projects">Explore Selected Work
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#contact">Let’s Connect</a>
+      <div class="icon-links">
+        <a class="icon-link" href="https://www.linkedin.com/in/maria-shahzadi-2a7134430" target="_blank" rel="noopener" aria-label="Maria Shahzadi on LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+        </a>
+        <a class="icon-link" href="mailto:mariashahzadi342@gmail.com" aria-label="Email Maria Shahzadi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>4<em>+</em></b><span>Live AI &amp; web apps shipped end-to-end</span></div>
+      <div class="stat"><b>2</b><span>Development roles — UET intern &amp; independent builder</span></div>
+      <div class="stat"><b>4</b><span>Certifications in AI, prompt engineering &amp; cybersecurity</span></div>
+      <div class="stat"><b>Remote</b><span>Based in Lahore, Pakistan — working globally</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Experience</span>
+      <h2>Where I’ve worked &amp; built</h2>
+      <p>From a supervised engineering internship to independently shipping full products — frontend, backend, AI and deployment.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <span class="tl-dot"></span>
+        <div class="tl-card">
+          <h3>Independent Full-Stack &amp; AI Developer</h3>
+          <p class="tl-org">End-to-End Product Builds · Remote</p>
+          <p>Independently architected, developed, and deployed multiple live web and Generative AI applications — including Kisan Sahulat, AuraVivant, Sehat Sach, and the Punjab AI Complaint Management System — handling frontend UI, backend databases, AI API integrations, and cloud deployment.</p>
+          <div class="tl-chips">
+            <span class="chip">React</span><span class="chip">Backend Databases</span><span class="chip cyan">Gemini API</span><span class="chip cyan">AI Integration</span><span class="chip">Vercel Deployment</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <span class="tl-dot"></span>
+        <div class="tl-card">
+          <h3>Technology &amp; Development Intern</h3>
+          <p class="tl-org">University of Engineering and Technology (UET), Lahore</p>
+          <p>Completed a supervised technical internship at UET Lahore, gaining hands-on exposure to modern software development workflows, practical troubleshooting, and structured problem-solving.</p>
+          <div class="tl-chips">
+            <span class="chip">Dev Workflows</span><span class="chip">Troubleshooting</span><span class="chip cyan">Problem-Solving</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Featured Projects</span>
+      <h2>Selected work, live in the world</h2>
+      <p>Four deployed products across agri-tech, civic-tech, e-commerce and health — each built end-to-end, from interface to database to AI.</p>
+    </div>
+    <div class="bento">
+
+      <article class="proj proj-wide reveal">
+        <div class="glowfill"></div>
+        <div class="proj-top">
+          <div class="proj-icon pi-1">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          </div>
+          <span class="live-badge"><i></i>Live Deployed</span>
+        </div>
+        <h3>Kisan Sahulat <span>AI-Powered Agri-Tech Platform</span></h3>
+        <p class="proj-desc">A full-stack web platform built as a NAVTCC capstone project to empower farmers with accessible, real-time agricultural intelligence.</p>
+        <ul class="proj-feats">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>AI crop disease detection from plant imagery</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Voice assistant integration for hands-free, low-literacy access</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Live weather alerts &amp; daily mandi (market) rates</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Connected database storing all user &amp; agricultural records</li>
+        </ul>
+        <div class="proj-meta">
+          <p class="proj-role">Full-Stack &amp; AI Developer <span>· NAVTCC Capstone</span></p>
+          <div class="proj-tags">
+            <span class="chip">HTML / CSS / JS</span><span class="chip">React</span><span class="chip">Backend Database</span><span class="chip cyan">AI &amp; Voice Integration</span><span class="chip">Vercel</span>
+          </div>
+        </div>
+        <div class="proj-actions">
+          <a class="btn btn-solid btn-sm" href="#contact">Ask About This Project
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="proj proj-narrow reveal">
+        <div class="glowfill"></div>
+        <div class="proj-top">
+          <div class="proj-icon pi-2">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18v-7M10 18v-7M14 18v-7M18 18v-7"/><path d="m12 2 9 5H3l9-5Z"/></svg>
+          </div>
+          <span class="tag-badge">Civic-Tech</span>
+        </div>
+        <h3>Punjab AI Complaint Management System <span>Smart Civic-Tech Portal</span></h3>
+        <p class="proj-desc">An online civic complaint portal enabling citizens to report community issues with automated AI department routing and live resolution tracking.</p>
+        <ul class="proj-feats">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Intelligent department classification — electricity, municipal services &amp; more</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Structured database logging for every complaint</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Real-time status updates — In Process, Resolved, Rejected</li>
+        </ul>
+        <div class="proj-meta">
+          <p class="proj-role">Full-Stack &amp; AI Developer</p>
+          <div class="proj-tags">
+            <span class="chip">Responsive Frontend</span><span class="chip">Backend Workflow Engine</span><span class="chip cyan">AI Classification</span>
+          </div>
+        </div>
+        <div class="proj-actions">
+          <a class="btn btn-ghost btn-sm" href="#contact">Ask About This Project</a>
+        </div>
+      </article>
+
+      <article class="proj proj-half reveal">
+        <div class="glowfill"></div>
+        <div class="proj-top">
+          <div class="proj-icon pi-3">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          </div>
+          <span class="tag-badge">E-Commerce</span>
+        </div>
+        <h3>AuraVivant <span>AI-Enhanced E-Commerce Beauty Store</span></h3>
+        <p class="proj-desc">A modern full-stack e-commerce web application for beauty products featuring complete order management and AI-assisted customer experience.</p>
+        <ul class="proj-feats">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Curated product catalog with a seamless checkout flow</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Backend database storage for customer orders</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Automated order confirmation feedback</li>
+        </ul>
+        <div class="proj-meta">
+          <p class="proj-role">Full-Stack Developer</p>
+          <div class="proj-tags">
+            <span class="chip">Frontend UI</span><span class="chip">Backend Database</span><span class="chip cyan">Gemini API</span><span class="chip">Deployment</span>
+          </div>
+        </div>
+        <div class="proj-actions">
+          <a class="btn btn-ghost btn-sm" href="#contact">Ask About This Project</a>
+        </div>
+      </article>
+
+      <article class="proj proj-half reveal">
+        <div class="glowfill"></div>
+        <div class="proj-top">
+          <div class="proj-icon pi-4">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
+          </div>
+          <span class="tag-badge">Health-Tech</span>
+        </div>
+        <h3>Sehat Sach <span>AI Health Information Web App</span></h3>
+        <p class="proj-desc">A clean, minimalist web application delivering accessible health insights through intuitive UI design and intelligent AI integration.</p>
+        <ul class="proj-feats">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Accessible health information in a calm, readable interface</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>AI-powered answers woven into a minimalist user journey</li>
+        </ul>
+        <div class="proj-meta">
+          <p class="proj-role">Frontend &amp; AI Developer</p>
+          <div class="proj-tags">
+            <span class="chip">Responsive Web Design</span><span class="chip cyan">AI API Integration</span><span class="chip">Cloud Deployment</span>
+          </div>
+        </div>
+        <div class="proj-actions">
+          <a class="btn btn-ghost btn-sm" href="#contact">Ask About This Project</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Skills</span>
+      <h2>What I bring to a team</h2>
+      <p>A frontend-first stack with real full-stack and Generative AI depth — plus the communication skills to present the work.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card sk-7 reveal">
+        <h3><span class="skill-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>Frontend Development</h3>
+        <p>Responsive, accessible interfaces built with modern web fundamentals and component-driven architecture.</p>
+        <div class="skill-tags"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Responsive Architecture</span></div>
+      </div>
+      <div class="skill-card sk-5 reveal">
+        <h3><span class="skill-ic cyan"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>Generative AI</h3>
+        <p>AI features that ship — integrated into real products, not demos.</p>
+        <div class="skill-tags"><span class="chip cyan">Gemini API</span><span class="chip cyan">Prompt Engineering</span><span class="chip cyan">Agentic AI</span><span class="chip cyan">AI App Development</span></div>
+      </div>
+      <div class="skill-card sk-5 reveal">
+        <h3><span class="skill-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>Backend &amp; Databases</h3>
+        <p>Connected data layers behind every product — orders, complaints, farm records.</p>
+        <div class="skill-tags"><span class="chip">Backend Development</span><span class="chip">Databases</span><span class="chip">Workflow Engines</span></div>
+      </div>
+      <div class="skill-card sk-7 reveal">
+        <h3><span class="skill-ic cyan"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19h10.5z"/></svg></span>Design, Deployment &amp; Media</h3>
+        <p>From first wireframe to live URL — and the video content to launch it.</p>
+        <div class="skill-tags"><span class="chip">UI/UX Design Fundamentals</span><span class="chip">Vercel Deployment</span><span class="chip cyan">AI Video Development</span><span class="chip">Cloud Applications</span></div>
+      </div>
+      <div class="skill-card sk-6 reveal" style="grid-column:span 12">
+        <h3><span class="skill-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Soft Skills &amp; Leadership</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 28px">
+          <ul class="soft-list">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Public Speaking &amp; Communication</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Team Management &amp; Leadership</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Critical Thinking &amp; Problem-Solving</li>
+          </ul>
+          <ul class="soft-list">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cross-Functional Collaboration</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Time Management</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Education &amp; Certifications</span>
+      <h2>Learning, continuously</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <h3><span class="skill-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg></span>Education</h3>
+        <div class="degree">
+          <b>BS in Information Technology</b>
+          <span>Lahore College for Women University (LCWU)</span>
+          <span class="chip grad-year">Expected Graduation · 2029</span>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <h3><span class="skill-ic cyan"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span>Key Certifications</h3>
+        <ul class="cert-list">
+          <li><span class="cert-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg></span><div><b>Generative &amp; Agentic AI Certification</b><span>Pak Angels</span></div></li>
+          <li><span class="cert-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg></span><div><b>AI for Everyone</b><span>NAVTCC — Centre for Digital Literacy and Business Management</span></div></li>
+          <li><span class="cert-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><div><b>Foundations of Cybersecurity</b><span>Coursera</span></div></li>
+          <li><span class="cert-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Prompt Engineering Specialization</b><span>Coursera</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section id="achievements">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Achievements &amp; Leadership</span>
+      <h2>Recognized on stage and on campus</h2>
+    </div>
+    <div class="ach-grid">
+      <div class="ach reveal">
+        <div class="ach-ic ai-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+        <div><h3>Hackathon Winner</h3><p>Secured top honors in a competitive Hackathon.</p></div>
+      </div>
+      <div class="ach reveal">
+        <div class="ach-ic ai-2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></div>
+        <div><h3>1st Position — National English Speech Competition</h3><p>First place at national level in English speech.</p></div>
+      </div>
+      <div class="ach reveal">
+        <div class="ach-ic ai-3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div>
+        <div><h3>Class Representative (CR)</h3><p>Awarded the official CR Badge by the Vice Chancellor of the University.</p></div>
+      </div>
+      <div class="ach reveal">
+        <div class="ach-ic ai-4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+        <div><h3>Pakistan Girl Guides Association</h3><p>Active member &amp; badge holder, recognized with leadership certificates and badges.</p></div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px">
+      <div class="quote-card reveal">
+        <div class="quote-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 8c-3 .6-5 2.8-5 6.1 0 2 1.3 3.4 3 3.4 1.5 0 2.7-1.1 2.7-2.6 0-1.4-1-2.4-2.3-2.4-.3 0-.6 0-.7.1.3-1.2 1.3-2.1 2.6-2.5L10 8zm9 0c-3 .6-5 2.8-5 6.1 0 2 1.3 3.4 3 3.4 1.5 0 2.7-1.1 2.7-2.6 0-1.4-1-2.4-2.3-2.4-.3 0-.6 0-.7.1.3-1.2 1.3-2.1 2.6-2.5L19 8z"/></svg></div>
+        <blockquote>Commended during live project evaluations for <span class="hl">strong website architecture</span>, creative UI execution, problem-solving agility, and practical delivery.</blockquote>
+        <p class="quote-note">Feedback themes from university instructors and technical mentors who evaluated Maria’s projects live — from capstone reviews to deployed product demos.</p>
+        <div class="quote-tags">
+          <span class="chip">Website Architecture</span><span class="chip cyan">Creative UI Execution</span><span class="chip">Problem-Solving Agility</span><span class="chip cyan">Practical Delivery</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOG ============ -->
+<section id="blog" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Blog &amp; Thought Leadership</span>
+      <h2>Writing the build, in public</h2>
+      <p>Technical notes and lessons from shipping real AI web apps — shared on LinkedIn.</p>
+    </div>
+    <div class="blog-grid">
+      <a class="post reveal" href="https://www.linkedin.com/in/maria-shahzadi-2a7134430" target="_blank" rel="noopener">
+        <span class="post-num">ARTICLE — 01 · AGRI-TECH × AI</span>
+        <h3>Designing Practical Generative AI Web Apps: Lessons from Kisan Sahulat</h3>
+        <p>What building an AI platform for farmers taught me about voice-first design, disease detection, and making advanced tech usable for everyone.</p>
+        <span class="post-link">Read on LinkedIn <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="post reveal" href="https://www.linkedin.com/in/maria-shahzadi-2a7134430" target="_blank" rel="noopener">
+        <span class="post-num">ARTICLE — 02 · FULL-STACK</span>
+        <h3>Connecting Modern Frontend Interfaces with Databases &amp; AI APIs</h3>
+        <p>The wiring behind the screens: how clean interfaces, structured databases and AI APIs come together in a single product.</p>
+        <span class="post-link">Read on LinkedIn <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="post reveal" href="https://www.linkedin.com/in/maria-shahzadi-2a7134430" target="_blank" rel="noopener">
+        <span class="post-num">ARTICLE — 03 · PROCESS</span>
+        <h3>My Daily Web &amp; AI Engineering Journey: From Concept to Live Deployment</h3>
+        <p>A working rhythm for taking an idea from sketch to shipped product — design, build, integrate AI, deploy, repeat.</p>
+        <span class="post-link">Read on LinkedIn <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+    <div class="blog-cta reveal">
+      <a href="https://www.linkedin.com/in/maria-shahzadi-2a7134430" target="_blank" rel="noopener">Read More on LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <span class="sec-tag">Contact</span>
+        <h2 style="margin-top:12px">Let’s Build Something Intelligent Together</h2>
+        <p>Available for remote Frontend &amp; AI Developer roles, internships, and collaborative builds.</p>
+        <div class="info-list">
+          <a class="info-row" href="mailto:mariashahzadi342@gmail.com">
+            <span class="info-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+            <span><span>Email</span><b>mariashahzadi342@gmail.com</b></span>
+          </a>
+          <a class="info-row" href="https://www.linkedin.com/in/maria-shahzadi-2a7134430" target="_blank" rel="noopener">
+            <span class="info-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg></span>
+            <span><span>LinkedIn</span><b>maria-shahzadi-2a7134430</b></span>
+          </a>
+          <div class="info-row">
+            <span class="info-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span><span>Location</span><b>Lahore, Pakistan (Global Remote)</b></span>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div class="field">
+          <label for="cf-name">Your Name</label>
+          <input id="cf-name" name="name" type="text" placeholder="e.g. Alex from Acme Studio" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="cf-email">Your Email</label>
+          <input id="cf-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="cf-msg">Message</label>
+          <textarea id="cf-msg" name="message" placeholder="Tell me about the role or project you have in mind…" required></textarea>
+        </div>
+        <button class="btn btn-solid" type="submit" style="width:100%;justify-content:center">Send Message
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+        <p class="form-note">Sending opens your email app with the message addressed to mariashahzadi342@gmail.com — nothing is stored on this page.</p>
+        <div class="form-success" id="formSuccess">Your email app should now open with your message ready to send. Thank you for reaching out!</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <p>© 2026 Maria Shahzadi · Frontend &amp; Generative AI Developer · Lahore, Pakistan</p>
+    <div class="foot-links">
+      <a href="#projects">Projects</a>
+      <a href="#blog">Blog</a>
+      <a href="https://www.linkedin.com/in/maria-shahzadi-2a7134430" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Mobile menu
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+  });
+
+  // Scroll settle animation — content is visible by default; the observer
+  // only adds a one-shot animation class as each block enters the viewport.
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 12% 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  // Glow border tracking on project cards
+  document.querySelectorAll('.proj').forEach(function(card){
+    card.addEventListener('pointermove', function(ev){
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100) + '%');
+      card.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+
+  // Active nav highlighting
+  var navMap = {};
+  document.querySelectorAll('nav.links a').forEach(function(a){ navMap[a.getAttribute('data-nav')] = a; });
+  var sections = ['home','experience','projects','skills','achievements','blog','contact']
+    .map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          Object.keys(navMap).forEach(function(k){ navMap[k].classList.remove('active'); });
+          var link = navMap[e.target.id];
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function(s){ so.observe(s); });
+  }
+
+  // Contact form -> mailto compose (no backend on a static page)
+  var form = document.getElementById('contactForm');
+  var success = document.getElementById('formSuccess');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = document.getElementById('cf-name').value.trim();
+    var email = document.getElementById('cf-email').value.trim();
+    var msg = document.getElementById('cf-msg').value.trim();
+    if (!name || !email || !msg) {
+      success.classList.add('show');
+      success.style.borderColor = 'rgba(248,113,113,.45)';
+      success.style.background = 'rgba(248,113,113,.08)';
+      success.style.color = '#FECACA';
+      success.textContent = 'Please fill in your name, email and a short message first.';
+      return;
+    }
+    var subject = encodeURIComponent('Portfolio enquiry from ' + name);
+    var body = encodeURIComponent(msg + '\n\n— ' + name + '\n' + email);
+    window.location.href = 'mailto:mariashahzadi342@gmail.com?subject=' + subject + '&body=' + body;
+    success.style.borderColor = 'rgba(52,211,153,.4)';
+    success.style.background = 'rgba(52,211,153,.08)';
+    success.style.color = '#A7F3D0';
+    success.textContent = 'Your email app should now open with your message ready to send. Thank you for reaching out!';
+    success.classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
